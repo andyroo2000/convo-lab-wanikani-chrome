@@ -1,10 +1,21 @@
 # ConvoLab Study Tracker
 
-A Manifest V3 Chrome extension that records active WaniKani review and Satori
-Reader article time, displays Japanese and English video subtitles, and creates
-ConvoLab audio-recognition cards from Netflix and YouTube dialogue.
+I built this Chrome extension to track Japanese practice outside [ConvoLab](https://convo-lab.com/) and turn a line of dialogue into a listening exercise.
 
-## What it records
+| Study time | Listening cards |
+| --- | --- |
+| ![The extension showing an active Satori Reader session](store-assets/screenshot-1280x800.png) | <img src="store-assets/audio-card-editor.png" alt="Trimming a sample Japanese sentence in the waveform editor" width="360"> |
+| Tracks active WaniKani reviews and Satori Reader articles. | Select a subtitle, trim the audio, and preview the card. The screenshot uses example dialogue and a synthetic waveform. |
+
+## Get started
+
+1. Use Chrome 120 or newer and a ConvoLab account with access to the relevant study features.
+2. To load a local copy, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the `extension` directory.
+3. Sign in through the popup. Open a WaniKani review or Satori Reader article for automatic tracking. For Netflix or YouTube, choose **Enable on this tab** and use **+ Card** beside a Japanese subtitle.
+
+Video capture is opt-in for each tab. Review the trimmed audio, text, and optional image before creating a card. Read the [privacy policy](PRIVACY.md) for details.
+
+## How tracking works
 
 Tracking runs only while a supported study page is visible:
 
@@ -71,11 +82,6 @@ See the [privacy policy](PRIVACY.md) for the complete data-handling disclosure.
 
 ## Local development
 
-```bash
-npm test
-```
+Run `npm test` with Node.js 20 or newer from the repository root. The tests use the built-in Node test runner and need no account or live media. [GitHub Actions](.github/workflows/test.yml) runs them for pull requests and updates to main.
 
-To load it manually, open `chrome://extensions`, enable Developer mode, select
-**Load unpacked**, and choose the `extension` directory.
-
-Development happens through pull requests. See `CLAUDE.md` for review guidance.
+Development happens through pull requests. See [the review guidance](CLAUDE.md) for session boundaries, uploads, and privacy checks.
